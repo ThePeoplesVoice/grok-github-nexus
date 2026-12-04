@@ -1,60 +1,60 @@
 {
   "version": "1.1.0",
-  "generated_at": "2026-11-26 19:22 UTC",
+  "generated_at": "2026-12-04 07:04 UTC",
   "source": "grok",
-  "summary": "Open Core is still the right phase: 91 successful analyses, fresh reputation, Astra 10.5 matching the collaborative score, and no open PRs. Layer 1 stays gated. The live problem is noise — nine cycle issues from 2026-10-19 through 2026-11-23 are open, while presence still shows 90 analyses and 14 self-audits against usage 91 and 15. Queue notes still cite usage 61, so close the old issues and land the one counter drift on #260.",
+  "summary": "Open Core ledgers are fresh: 95 analyses, reputation score 10.3, Astra 10.5, and no open pull requests. Layer 1 stays off because the collaborative score is still 10.5. Ten cycle issues are open and only #261 from 2026-11-30 is current. Queue notes still cite usage 61, and presence still shows 94 analyses and 15 self-audits.",
   "health": 74,
-  "stop": "Stop opening another Dev Cycle, Pulse, or Complete issue while #251–#260 are still open.",
-  "start": "Close #251–#259 and put the presence-versus-usage drift on #260 for a human to land.",
-  "keep": "Keep the self-audit backfill that aligned living PR reviews #134, #135, and #142 with collaborative score 10.5.",
+  "stop": "Stop opening new cycle issues while #251 and #253–#260 remain open.",
+  "start": "Close those nine issues as superseded by #261 and point #261 at the presence drift.",
+  "keep": "Keep the usage backfill for living PR reviews #134, #135, and #142 so collaborative counters stay aligned.",
   "actions": [
     {
       "id": "close-superseded-cycle-issues",
-      "title": "Close cycle issues superseded by #260",
-      "why": "Eight older open issues and zero PRs bury the only live Dev Cycle.",
+      "title": "Close issues 251 and 253-260 as superseded",
+      "why": "Nine historical cycle reports are still open and there is no open PR to land.",
       "effort": "S",
       "files": [
         "nexus/dev_queue.py"
       ],
       "steps": [
-        "Comment that #260 supersedes them and close #251, #253, #254, #255, #256, #257, #258, and #259.",
-        "Leave #260 open and do not file a replacement cycle issue.",
-        "Record those closed issue ids as done in the dev queue so the next cycle does not resurrect them."
+        "Comment on #251, #253, #254, #255, #256, #257, #258, #259, and #260 that each is superseded by #261, then close them.",
+        "Record those nine issue numbers in the queue done list so nexus/dev_queue.py drops them on the next cycle.",
+        "Do not close #261 and do not turn on auto-merge."
       ],
-      "issueTitle": "Close superseded cycle issues",
-      "issueBody": "Issues #251, #253, #254, #255, #256, #257, #258, and #259 are older Pulse, audit, Complete, and Dev Cycle tickets still open beside #260. Close them as superseded and keep #260 as the only live cycle issue."
+      "issueTitle": "Close superseded cycle issues #251 and #253-#260",
+      "issueBody": "These nine open issues are historical pulse, audit, complete, and dev-cycle reports already superseded by #261. Close them with that note and do not open replacement issues."
     },
     {
-      "id": "correct-queue-usage-notes",
-      "title": "Correct stale usage figures in queue notes",
-      "why": "Queue notes still say usage 61 and 2026-10-08 while the meter is 91 as of 2026-11-25.",
+      "id": "rebase-queue-notes-to-usage-95",
+      "title": "Rewrite queue notes to the usage 95 snapshot",
+      "why": "Queue notes still describe 61 analyses and 2026-10-08 instruments, so the next cycle will route against a finished snapshot.",
       "effort": "S",
       "files": [
         "nexus/dev_queue.py"
       ],
       "steps": [
-        "Replace the notes clause citing usage 61 and last_updated 2026-10-08 with total_successful_analyses 91, the current by_type counts, and last_updated 2026-11-25T18:58:17Z.",
-        "Leave Astra at 10.5 and do not add a Layer 1 unlock item.",
-        "Human reviews the diff and lands it; do not auto-merge."
+        "Replace the October instrument sentence in the queue notes with usage total_successful_analyses 95, last_updated 2026-12-03T10:58:24Z, and last_type self_audit.",
+        "Keep retired items (#172 merged, Pulse #155 closed, Complete hold ended) in done rather than in the active notes.",
+        "Do not change config/astra.json; its balance is already 10.5."
       ],
-      "issueTitle": "Queue notes still cite usage 61",
-      "issueBody": "The dev queue notes still describe usage 61 and 2026-10-08 instruments even though the meter is at 91 analyses as of 2026-11-25. Correct those notes in place and do not open a new cycle issue for it."
+      "issueTitle": "Refresh dev queue notes to usage 95",
+      "issueBody": "Queue notes still cite 61 analyses and 2026-10-08 instruments even though usage is 95 as of 2026-12-03. Update those notes from the current usage snapshot and leave Astra at 10.5."
     },
     {
-      "id": "sync-presence-on-260",
-      "title": "Sync presence counters onto issue #260",
-      "why": "Presence from 2026-11-23 still shows 90 analyses and 14 self-audits after the 2026-11-25 self-audit.",
+      "id": "route-261-to-presence-drift",
+      "title": "Route issue 261 to the presence one-count drift",
+      "why": "Presence generated 2026-11-30 is one self-audit behind usage, and #261 is the only live dev-cycle issue.",
       "effort": "S",
       "files": [
-        "config/astra.json"
+        "nexus/dev_queue.py"
       ],
       "steps": [
-        "Re-run the existing pulse writer that already updates presence_state so total_successful_analyses is 91 and self_audit is 15.",
-        "Confirm config/astra.json stays at balance 10.5 and do not edit STATUS.md or README.md.",
-        "Post the before/after on issue #260 and have a human land the diff with no auto-merge."
+        "On #261, set the single remaining task to regenerate presence so total_successful_analyses is 95 and self_audit is 16, matching usage last_updated 2026-12-03T10:58:24Z.",
+        "Note that reputation_raw in presence is 106.0 while current reputation raw_score is 108.0, and that Layer 1 stays disabled at collaborative_score 10.5.",
+        "Do not add STATUS.md or README.md edits, key rotation, or auto-merge to #261."
       ],
-      "issueTitle": "Presence counters lag the usage meter",
-      "issueBody": "Presence generated 2026-11-23 still shows 90 analyses and 14 self-audits while usage on 2026-11-25 shows 91 and 15. Refresh presence_state from that meter and track the human-landed diff on #260."
+      "issueTitle": "Route #261 to the presence 94-to-95 drift",
+      "issueBody": "Presence from 2026-11-30 still shows 94 analyses and 15 self-audits while usage is 95 and 16 after the latest self-audit. Use #261 for that refresh only and leave Layer 1 disabled."
     }
   ],
   "outcome": "ok",
