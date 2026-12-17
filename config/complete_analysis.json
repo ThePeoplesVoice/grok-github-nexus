@@ -1,64 +1,60 @@
 {
   "version": "1.1.0",
-  "generated_at": "2026-12-11 02:59 UTC",
+  "generated_at": "2026-12-17 16:11 UTC",
   "source": "grok",
-  "summary": "Open Core meters are fresh and consistent at 99 analyses, with collaborative counters backfilled to the three lived PR reviews. The public tracker is the failure: eleven open bot issues and zero pull requests. Queue notes still cite usage 61 and October instruments, so the next cycle would plan on retired data. Layer 1 stays correctly off while collaborative_score sits at 10.5 against an internal_score of 102.",
+  "summary": "Open Core is running: 103 successful analyses, fresh reputation, Astra balance 10.5, and Layer 1 correctly still disabled. Collaborative evidence is thin at 3 PRs and 1 issue versus 46 commits and 18 self-audits, so unlock_score stays 10.5. GitHub has zero open PRs and a stack of tracker issues from #251 and #253 through #263, while queue notes still describe usage 61 from 2026-10-08. This week close that noise and land one human PR that refreshes the queue snapshot to the live meters.",
   "health": 64,
-  "stop": "Stop opening another weekly Dev Cycle issue while #256–#261 are still open.",
-  "start": "Close superseded issues #251 and #253–#261, then land one human-reviewed PR on #262.",
-  "keep": "Keep the usage, reputation, and Astra backfill that already matches collaborative counters to lived reviews.",
+  "stop": "Stop opening another Dev Cycle issue while #256–#263 remain open.",
+  "start": "Close superseded trackers #251 and #253–#262, and route #263 into one human-landed queue refresh.",
+  "keep": "Keep Astra non-gating and keep Layer 1 off until collaborative PR evidence grows.",
   "actions": [
     {
-      "id": "close-superseded-issues",
-      "title": "Close superseded bot issues #251 and #253-#261",
-      "why": "Those ten issues are finished October analyses and prior weekly Dev Cycles, and they are the entire open tracker besides #262.",
+      "id": "close-stale-trackers",
+      "title": "Close superseded tracker issues",
+      "why": "Twelve open generated trackers and zero open PRs hide the only live cycle.",
       "effort": "S",
       "files": [
         "nexus/dev_queue.py"
       ],
       "steps": [
-        "Close GitHub issues #251, #253, #254, #255, #256, #257, #258, #259, #260, and #261 with the reason superseded by later cycles.",
-        "Leave #262 (Dev Cycle — 2026-12-07) open as the only live cycle issue.",
-        "Record those ten numbers as retired in the queue document loaded by nexus/dev_queue.py, the same way #155 and #172 were retired.",
-        "Do not open replacement Pulse, Complete, Self-Audit, or Commit Analysis issues."
+        "Close GitHub issues #251, #253, #254, #255, #256, #257, #258, #259, #260, #261, and #262 with a one-line note that each is superseded by Dev Cycle #263.",
+        "Do not close #263 and do not open a replacement tracker.",
+        "Record those eleven issues done so nexus/dev_queue.py can drop them; a human performs the closes, with no auto-merge."
       ],
-      "issueTitle": "Close superseded tracker issues #251 and #253-#261",
-      "issueBody": "These ten open issues are October analyses and weekly Dev Cycles already overtaken by later runs, while open_prs is empty. Close them and keep only #262; do not file replacements."
+      "issueTitle": "Close superseded Nexus tracker issues",
+      "issueBody": "Close #251 and #253–#262 as superseded by Dev Cycle #263. Do not close #263 and do not file another weekly tracker in their place."
     },
     {
-      "id": "refresh-queue-instruments",
-      "title": "Rewrite queue notes to usage 99 and Astra 10.5",
-      "why": "Queue version 1.0.17 still says usage 61 and 61 analyses even though usage_stats is 99 and Astra balance is 10.5.",
+      "id": "refresh-queue-snapshot",
+      "title": "Land a queue snapshot refresh",
+      "why": "Queue notes still freeze usage 61 and 2026-10-08 while usage_stats is 103 as of 2026-12-16.",
       "effort": "S",
       "files": [
-        "nexus/dev_queue.py",
-        "config/astra.json"
+        "nexus/dev_queue.py"
       ],
       "steps": [
-        "Open the queue payload that nexus/dev_queue.py loads (version 1.0.17, updated_at 2026-12-07T20:30:40Z).",
-        "Replace the notes instruments clause so it cites total_successful_analyses 99, last_type self_audit, last_updated 2026-12-09T23:53:11Z, and config/astra.json balance 10.5.",
-        "Drop any next item whose evidence is the October usage-61 snapshot or an issue closed in the previous action.",
-        "Bump the queue version, commit the data change, and do not edit STATUS.md or README.md."
+        "Read live usage total_successful_analyses 103 and last_updated 2026-12-16T19:16:35Z, plus Astra balance 10.5.",
+        "Change the queue refresh in nexus/dev_queue.py so notes stop repeating the October usage-61 snapshot and write the current instruments.",
+        "Open a PR with that diff, link it on issue #263, and have a human review and land it. No auto-merge."
       ],
-      "issueTitle": "Refresh dev-queue notes off the usage-61 snapshot",
-      "issueBody": "The live queue notes still describe usage 61 and October instruments while usage_stats is 99 and Astra is 10.5. Update that payload in place so the next cycle does not plan on retired counters."
+      "issueTitle": "Refresh dev queue notes to live usage",
+      "issueBody": "Queue notes still cite usage 61 and 2026-10-08 while usage_stats shows 103 analyses as of 2026-12-16. Land a human-reviewed change in nexus/dev_queue.py so the next refresh writes the live meters."
     },
     {
-      "id": "guard-dev-cycle-on-262",
-      "title": "Land a PR on #262 that blocks a new Dev Cycle while one is open",
-      "why": "Local expiry in nexus/dev_queue.py already drops done items, but GitHub still accumulated seven Dev Cycle issues and no PR.",
+      "id": "guard-next-dev-cycle",
+      "title": "Block a new Dev Cycle while one is open",
+      "why": "Weekly Dev Cycle issues have stacked since 2026-10-26 because nothing requires the previous one to close.",
       "effort": "M",
       "files": [
         "nexus/dev_queue.py"
       ],
       "steps": [
-        "On a branch, change the existing dev-cycle path in nexus/dev_queue.py so it refuses to file a new Dev Cycle issue when any open issue title starts with Dev Cycle.",
-        "Point the guard at the current open set, which after the close action should be only #262.",
-        "Open one pull request that references #262, with no auto-merge and no new service.",
-        "A human reviews and lands the PR; do not merge it from the bot."
+        "In nexus/dev_queue.py, refuse to create the next Dev Cycle issue while a prior Dev Cycle issue is still open, unless a human explicitly carries it.",
+        "Cover that guard with the existing queue drop of done or expired items; do not add a new scheduler or architecture.",
+        "Ship the guard in a human-reviewed PR linked from #263, and do not open the next cycle issue until #263 is closed by a human."
       ],
-      "issueTitle": "Block stacked Dev Cycle issues",
-      "issueBody": "Dev cycle expiry already drops local queue items, but open issues #256–#262 show the GitHub side does not. Land a human-reviewed change on #262 so a new Dev Cycle issue is not filed while one remains open."
+      "issueTitle": "Do not stack another Dev Cycle issue",
+      "issueBody": "Dev Cycle issues #256–#263 are all still open, so the weekly opener is accumulating noise. Add a human-landed guard in nexus/dev_queue.py that skips the next cycle issue until the previous one is closed."
     }
   ],
   "outcome": "ok",
