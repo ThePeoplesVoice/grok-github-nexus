@@ -1,28 +1,28 @@
 {
   "version": "0.3.0",
-  "generated_at": "2026-12-21 17:44 UTC",
+  "generated_at": "2026-12-28 18:48 UTC",
   "phase": "Layer 0 — Open Core (Layer 1 gated on collaborative evidence)",
   "layer1_enabled": false,
-  "total_successful_analyses": 106,
+  "total_successful_analyses": 110,
   "by_type": {
-    "commit": 47,
+    "commit": 48,
     "pr": 3,
     "issue": 1,
-    "self_audit": 18,
-    "pulse": 22,
-    "complete": 15,
+    "self_audit": 19,
+    "pulse": 23,
+    "complete": 16,
     "other": 0
   },
   "reputation_score": 10.5,
-  "reputation_raw": 119.5,
+  "reputation_raw": 124.0,
   "reputation_freshness": "fresh",
   "grok_outcome": "ok",
   "recent_commits_preview": [
-    "4fd12d1 chore: automated dev cycle — queue + field notes",
-    "ca0ac30 chore: usage + reputation after commit analysis",
-    "02bfc4a chore: stale PR sweep report",
-    "b9ef1d6 chore: complete analysis — implementations + usage",
-    "683290b chore: usage + reputation + astra after self-audit"
+    "bf03048 chore: automated dev cycle — queue + field notes",
+    "c52adfc chore: usage + reputation after commit analysis",
+    "02bea8f chore: stale PR sweep report",
+    "e14095e chore: complete analysis — implementations + usage",
+    "67c715e chore: usage + reputation + astra after self-audit"
   ],
   "notes": "Compressed context for continuity. Not a chat log. See ORGANIC_SYSTEMS.md."
 }

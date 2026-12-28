@@ -1,17 +1,17 @@
 {
   "version": "1.1.1",
   "description": "Lightweight counters for progressive unlock triggers. Incremented after successful analysis.",
-  "total_successful_analyses": 109,
+  "total_successful_analyses": 110,
   "by_type": {
     "commit": 48,
     "pr": 3,
     "issue": 1,
     "self_audit": 19,
-    "pulse": 22,
+    "pulse": 23,
     "complete": 16,
     "other": 0
   },
-  "last_updated": "2026-12-28T16:10:41Z",
-  "last_type": "commit",
+  "last_updated": "2026-12-28T18:48:19Z",
+  "last_type": "pulse",
   "notes": "Backfilled three living PR reviews (#134, #135, #142) that the meter had missed. Collaborative counters now match reality."
 }
